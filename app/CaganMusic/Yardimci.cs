@@ -94,5 +94,17 @@ namespace CaganMusic
                 g.Columns[ad].HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
             }
         }
+
+        /// <summary>Verilen sütunları tabloda gizler (veri yine tabloda durur, sadece görünmez). Olmayan sütun sessizce geçilir.</summary>
+        public static void Gizle(DataGridView g, params string[] adlar)
+        {
+            foreach (string ad in adlar)
+            {
+                if (g.Columns.Contains(ad))
+                {
+                    g.Columns[ad].Visible = false;
+                }
+            }
+        }
     }
 }

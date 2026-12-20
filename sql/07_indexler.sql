@@ -71,6 +71,9 @@ GO
 SELECT OBJECT_NAME(i.object_id) AS Tablo, i.name AS IndexAdi, i.type_desc AS Tur
 FROM sys.indexes AS i
 WHERE i.name LIKE N'IX[_]%'
+  -- SQL Server'ın kendi sistem tablolarındaki IX_ index'leri hariç, sadece bizim 12 tablo:
+  AND OBJECT_NAME(i.object_id) IN (N'KATEGORI', N'MARKA', N'TEDARIKCI', N'MUSTERI', N'PERSONEL', N'ADRES',
+                                   N'URUN', N'SIPARIS', N'SIPARISDETAY', N'ODEME', N'STOKHAREKET', N'URUNFIYATLOG')
 ORDER BY Tablo, IndexAdi;
 GO
 
@@ -78,7 +81,10 @@ GO
    PERFORMANS KARŞILAŞTIRMASI (öncesi / sonrası), README için ekran görüntüsü
    ---------------------------------------------------------------------
    Index farkı, tabloda yeterince satır varsa görülür (birkaç bin sipariş
-   kalemi). Veriyi birlikte doldurduktan sonra bu bölümü çalıştırırız.
+   kalemi). Örnek veride sadece yüzlerce satır var, fark orada küçük kalır.
+   Bu yüzden asıl ölçüm 09_index_olcum.sql dosyasında yapılır: geçici bir tabloya
+   200.000 satır yazıp aynı sorguları index'siz ve index'li çalıştırır.
+   Aşağıdaki blok, gerçek tablo üzerinde elle deneme yapmak isteyenler içindir.
 
    Adımlar:
      1) SSMS'te Query -> Include Actual Execution Plan (Ctrl+M) aç.

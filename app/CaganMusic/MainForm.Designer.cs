@@ -35,12 +35,15 @@
             this.musteriPanel = new CaganMusic.MusteriPanel();
             this.tabUrun = new System.Windows.Forms.TabPage();
             this.urunPanel = new CaganMusic.UrunPanel();
+            this.tabSiparis = new System.Windows.Forms.TabPage();
+            this.siparisPanel = new CaganMusic.SiparisPanel();
             this.stDurum = new System.Windows.Forms.StatusStrip();
             this.lblBaglanti = new System.Windows.Forms.ToolStripStatusLabel();
             this.pnlBaslik.SuspendLayout();
             this.tabAna.SuspendLayout();
             this.tabMusteri.SuspendLayout();
             this.tabUrun.SuspendLayout();
+            this.tabSiparis.SuspendLayout();
             this.stDurum.SuspendLayout();
             this.SuspendLayout();
             //
@@ -80,6 +83,7 @@
             //
             this.tabAna.Controls.Add(this.tabMusteri);
             this.tabAna.Controls.Add(this.tabUrun);
+            this.tabAna.Controls.Add(this.tabSiparis);
             this.tabAna.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabAna.Location = new System.Drawing.Point(0, 66);
             this.tabAna.Name = "tabAna";
@@ -125,6 +129,25 @@
             this.urunPanel.Size = new System.Drawing.Size(1172, 594);
             this.urunPanel.TabIndex = 0;
             //
+            // tabSiparis
+            //
+            this.tabSiparis.Controls.Add(this.siparisPanel);
+            this.tabSiparis.Location = new System.Drawing.Point(4, 24);
+            this.tabSiparis.Name = "tabSiparis";
+            this.tabSiparis.Padding = new System.Windows.Forms.Padding(0);
+            this.tabSiparis.Size = new System.Drawing.Size(1172, 594);
+            this.tabSiparis.TabIndex = 2;
+            this.tabSiparis.Text = "Siparişler";
+            this.tabSiparis.UseVisualStyleBackColor = true;
+            //
+            // siparisPanel
+            //
+            this.siparisPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.siparisPanel.Location = new System.Drawing.Point(0, 0);
+            this.siparisPanel.Name = "siparisPanel";
+            this.siparisPanel.Size = new System.Drawing.Size(1172, 594);
+            this.siparisPanel.TabIndex = 0;
+            //
             // stDurum
             //
             this.stDurum.ImageScalingSize = new System.Drawing.Size(20, 20);
@@ -160,6 +183,7 @@
             this.tabAna.ResumeLayout(false);
             this.tabMusteri.ResumeLayout(false);
             this.tabUrun.ResumeLayout(false);
+            this.tabSiparis.ResumeLayout(false);
             this.stDurum.ResumeLayout(false);
             this.stDurum.PerformLayout();
             this.ResumeLayout(false);
@@ -177,6 +201,8 @@
         private CaganMusic.MusteriPanel musteriPanel;
         private System.Windows.Forms.TabPage tabUrun;
         private CaganMusic.UrunPanel urunPanel;
+        private System.Windows.Forms.TabPage tabSiparis;
+        private CaganMusic.SiparisPanel siparisPanel;
         private System.Windows.Forms.StatusStrip stDurum;
         private System.Windows.Forms.ToolStripStatusLabel lblBaglanti;
     }
