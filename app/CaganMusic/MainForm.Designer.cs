@@ -37,6 +37,8 @@
             this.urunPanel = new CaganMusic.UrunPanel();
             this.tabSiparis = new System.Windows.Forms.TabPage();
             this.siparisPanel = new CaganMusic.SiparisPanel();
+            this.tabRapor = new System.Windows.Forms.TabPage();
+            this.raporPanel = new CaganMusic.RaporPanel();
             this.stDurum = new System.Windows.Forms.StatusStrip();
             this.lblBaglanti = new System.Windows.Forms.ToolStripStatusLabel();
             this.pnlBaslik.SuspendLayout();
@@ -44,6 +46,7 @@
             this.tabMusteri.SuspendLayout();
             this.tabUrun.SuspendLayout();
             this.tabSiparis.SuspendLayout();
+            this.tabRapor.SuspendLayout();
             this.stDurum.SuspendLayout();
             this.SuspendLayout();
             //
@@ -84,6 +87,7 @@
             this.tabAna.Controls.Add(this.tabMusteri);
             this.tabAna.Controls.Add(this.tabUrun);
             this.tabAna.Controls.Add(this.tabSiparis);
+            this.tabAna.Controls.Add(this.tabRapor);
             this.tabAna.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabAna.Location = new System.Drawing.Point(0, 66);
             this.tabAna.Name = "tabAna";
@@ -148,6 +152,25 @@
             this.siparisPanel.Size = new System.Drawing.Size(1172, 594);
             this.siparisPanel.TabIndex = 0;
             //
+            // tabRapor
+            //
+            this.tabRapor.Controls.Add(this.raporPanel);
+            this.tabRapor.Location = new System.Drawing.Point(4, 24);
+            this.tabRapor.Name = "tabRapor";
+            this.tabRapor.Padding = new System.Windows.Forms.Padding(0);
+            this.tabRapor.Size = new System.Drawing.Size(1172, 594);
+            this.tabRapor.TabIndex = 3;
+            this.tabRapor.Text = "Raporlar";
+            this.tabRapor.UseVisualStyleBackColor = true;
+            //
+            // raporPanel
+            //
+            this.raporPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.raporPanel.Location = new System.Drawing.Point(0, 0);
+            this.raporPanel.Name = "raporPanel";
+            this.raporPanel.Size = new System.Drawing.Size(1172, 594);
+            this.raporPanel.TabIndex = 0;
+            //
             // stDurum
             //
             this.stDurum.ImageScalingSize = new System.Drawing.Size(20, 20);
@@ -184,6 +207,7 @@
             this.tabMusteri.ResumeLayout(false);
             this.tabUrun.ResumeLayout(false);
             this.tabSiparis.ResumeLayout(false);
+            this.tabRapor.ResumeLayout(false);
             this.stDurum.ResumeLayout(false);
             this.stDurum.PerformLayout();
             this.ResumeLayout(false);
@@ -203,6 +227,8 @@
         private CaganMusic.UrunPanel urunPanel;
         private System.Windows.Forms.TabPage tabSiparis;
         private CaganMusic.SiparisPanel siparisPanel;
+        private System.Windows.Forms.TabPage tabRapor;
+        private CaganMusic.RaporPanel raporPanel;
         private System.Windows.Forms.StatusStrip stDurum;
         private System.Windows.Forms.ToolStripStatusLabel lblBaglanti;
     }

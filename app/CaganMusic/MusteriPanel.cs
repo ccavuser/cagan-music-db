@@ -99,6 +99,7 @@ namespace CaganMusic
             lblFormBaslik.Text = "Müşteri #" + _seciliId + " düzenleniyor";
             btnKaydet.Text = "Güncelle";
             btnSil.Enabled = true;
+            lblIpucu.Text = "Bilgileri değiştirip Güncelle düğmesine basın.";
         }
 
         private void Temizle(bool odakVer)
@@ -111,6 +112,7 @@ namespace CaganMusic
             lblFormBaslik.Text = "Yeni müşteri";
             btnKaydet.Text = "Ekle";
             btnSil.Enabled = false;
+            lblIpucu.Text = "Listeden bir müşteri seçince bilgileri buraya gelir.";
             if (odakVer)
             {
                 dgvMusteriler.ClearSelection();
