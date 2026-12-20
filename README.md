@@ -271,7 +271,7 @@ Aylık ciro, kategori bazında satış, en çok satan 5 ürün, hiç sipariş ve
 - **SQL yazmaz:** Uygulamadaki tüm veritabanı işlemleri `CommandType.StoredProcedure` ile procedure çağırarak yapılır. İş kuralları (stok, iptal, taksit vb.) veritabanında olduğu için arayüz bunları atlayamaz.
 - **Hata mesajları:** Procedure'lerin `THROW` ile verdiği Türkçe mesajlar (50001–50005) kullanıcıya uyarı olarak gösterilir.
 - **Yapı:** Tek ana pencere ve sekmeler. Her sekme kendi `UserControl` paneli (`MusteriPanel`, `UrunPanel`, `SiparisPanel`, `RaporPanel`); yeni sipariş penceresi ayrı bir form (`YeniSiparisForm`). Ortak kod: `Db.cs` (bağlantı ve procedure çağırma), `Yardimci.cs` (mesaj kutuları, tablo görünümü), `Listeler.cs` (açılır listeler).
-- **Raporlar sekmesi:** Salt okunur. Açılır listeden bir rapor seçilir: 9 `Rapor_*` procedure'i, stok hareketleri ve fiyat değişim geçmişi. Rapora göre yıl, ürün sayısı, stok eşiği veya ürün seçilebilir; sonuç tabloda, toplamlar altta bir özet satırında görünür. Böylece hocanın istediği iki özel sorgu (en pahalı ürün, en çok ürün alan müşteri) uygulamadan da çalıştırılabilir.
+- **Raporlar sekmesi:** Salt okunur. Açılır listeden bir rapor seçilir: 9 `Rapor_*` procedure'i, stok hareketleri ve fiyat değişim geçmişi. Rapora göre yıl, ürün sayısı, stok eşiği veya ürün seçilebilir; sonuç tabloda, toplamlar altta bir özet satırında görünür. Böylece dersin istediği iki özel sorgu (en pahalı ürün, en çok ürün alan müşteri) uygulamadan da çalıştırılabilir.
 - **Görsel programlama:** Tüm formlar Visual Studio'nun tasarım ekranında (Design görünümü) açılır ve sürükle-bırak ile düzenlenebilir.
 - **Bağlantı:** Windows kimlik doğrulaması kullanılır; bağlantı cümlesinde şifre yoktur.
 
