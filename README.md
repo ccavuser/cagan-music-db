@@ -1,4 +1,4 @@
-# 🎸 Cagan Music DB
+# 🎸 Çağan Music DB
 
 Bir **müzik aletleri mağazasının** müşteri, ürün, sipariş, ödeme ve stok süreçlerini yöneten, MSSQL tabanlı ilişkisel veritabanı projesi. Veritabanındaki tüm işlemler **stored procedure**'lerle yapılır; stok ve fiyat takibi **trigger**'larla otomatik tutulur; veritabanını C# **Windows Forms** uygulaması üzerinden kullanabilirsiniz.
 
@@ -46,6 +46,8 @@ Bir **müzik aletleri mağazasının** müşteri, ürün, sipariş, ödeme ve st
 ## Uygulama ekran görüntüleri
 
 Uygulama, veritabanına yalnızca stored procedure çağırarak bağlanır. Aşağıdaki görüntüler örnek verilerle alınmıştır.
+
+> **Not:** Görüntülerdeki "Cagan Music" yazısı uygulamanın önceki adıdır; güncel sürümde "Çağan Music" yazar. Fark yalnızca ekranda görünen addadır, uygulamanın ve veritabanının çalışmasını etkilemez. Veritabanı (`Cagan_Music`) ve proje (`CaganMusic`) adları bilerek Türkçe karaktersiz bırakılmıştır.
 
 ### Müşteriler
 Arama, ekleme, güncelleme ve silme. Listeden bir müşteri seçilince form düzenleme moduna geçer ("Müşteri #1004 düzenleniyor"). Siparişi olan müşteri silinmeye çalışılırsa veritabanının uyarısı gösterilir.
@@ -116,7 +118,7 @@ Açılır listeden bir rapor seçilir: en pahalı ürün, en çok ürün alan m�
 3. **Sipariş tek adımda oluşur.** `Siparis_Olustur`, sepeti `dbo.SiparisKalemTip` adlı tablo tipiyle alır. Sipariş, kalemler ve ödeme tek bir transaction içinde kaydedilir; stok yetmezse hiçbiri kaydedilmez.
 4. **Hata mesajları standarttır.** Procedure'ler iş kuralı ihlallerinde `THROW` ile numaralı, Türkçe ve anlaşılır bir mesaj verir. Uygulama bu mesajları olduğu gibi kullanıcıya gösterir.
 5. **Günlük tabloları değiştirilemez.** `STOKHAREKET` için sadece ekleme ve okuma, `URUNFIYATLOG` için sadece okuma procedure'i vardır (fiyat günlüğünü trigger yazar); güncelleme ve silme bilerek yoktur.
-6. **İptal edilmiş sipariş geri açılmaz**, teslim edilmiş sipariş iptal edilemez, sadece iptal edilmiş sipariş silinebilir.
+6. **İptal edilmiş sipariş geri açılmaz**, teslim edilmiş siparişin durumu değiştirilemez (iptal de edilemez), sadece iptal edilmiş sipariş silinebilir.
 
 ---
 
@@ -259,7 +261,7 @@ Sonuç: **Kerem Yıldırım**, 3 siparişte 320.500 TL. Fark kasıtlıdır: en �
 
 ### Diğer sorgular
 
-Aylık ciro, kategori bazında satış, en çok satan 5 ürün, hiç sipariş vermemiş müşteriler, stoğu azalan ürünler, personel bazında satış, ortalama sipariş tutarı, her müşterinin son siparişi, marka bazında ürün sayısı ve ortalama fiyat, tedarikçi bazında stok değeri. Hepsi `sql/08_ozel_sorgular.sql` dosyasında, ayrıca `Rapor_*` procedure'leri olarak da bulunur. Tüm cirolar **iptal edilmiş siparişleri hariç tutar**.
+Aylık ciro, kategori bazında satış, en çok satan 5 ürün, hiç sipariş vermemiş müşteriler, stoğu azalan ürünler, personel bazında satış, ortalama sipariş tutarı, her müşterinin son siparişi, marka bazında ürün sayısı ve ortalama fiyat, tedarikçi bazında stok değeri. Hepsi `sql/08_ozel_sorgular.sql` dosyasındadır. İlk altısı ayrıca `Rapor_*` procedure'ü olarak da bulunur ve uygulamanın Raporlar sekmesinden çalıştırılabilir. Tüm cirolar **iptal edilmiş siparişleri hariç tutar**.
 
 ---
 
@@ -281,8 +283,8 @@ Aylık ciro, kategori bazında satış, en çok satan 5 ürün, hiç sipariş ve
 
 ### Gereksinimler
 
-- Microsoft SQL Server ve SQL Server Management Studio (SSMS). Geliştirme ve testler SQL Server 17.0 RTM üzerinde yapıldı; `CREATE OR ALTER` kullanıldığı için en az SQL Server 2016 SP1 gerekir.
-- Uygulama için Windows, .NET 10 SDK ve Visual Studio (".NET masaüstü geliştirme" iş yükü).
+- Microsoft SQL Server ve SQL Server Management Studio (SSMS). Geliştirme ve testler SQL Server 2025 (17.0 RTM) üzerinde yapıldı; `CREATE OR ALTER` kullanıldığı için en az SQL Server 2016 SP1 gerekir.
+- Uygulama için Windows, .NET 10 SDK ve **Visual Studio 2026** (18.0 veya üstü, ".NET masaüstü geliştirme" iş yükü). Visual Studio 2022, `net10.0` hedefini resmî olarak desteklemez.
 
 ### 1) Veritabanını kurma
 
@@ -296,7 +298,7 @@ SSMS'te `sql/` klasöründeki dosyaları **şu sırayla** açıp çalıştırın
 | 4 | `05_sp_siparis.sql` | Sipariş, ödeme ve stok procedure'leri, tablo tipi |
 | 5 | `06_triggers.sql` | Trigger'lar |
 | 6 | `07_indexler.sql` | Index'ler |
-| 7 | `02_ornek_veri.sql` | Örnek veriler (gerçek marka ve modellerle; fiyat ve stoklar örnektir). Procedure'ler üzerinden girilir, bu yüzden 3–6 çalıştırılmış olmalıdır |
+| 7 | `02_ornek_veri.sql` | Örnek veriler (gerçek marka ve modellerle; fiyat ve stoklar örnektir). Procedure'ler üzerinden girilir, bu yüzden `03`–`06` numaralı dosyalar çalıştırılmış olmalıdır |
 | 8 | `08_ozel_sorgular.sql` | View'lar, özel sorgular ve rapor procedure'leri |
 | 9 | `99_test_senaryosu.sql` | İsteğe bağlı: otomatik test |
 | 10 | `09_index_olcum.sql` | İsteğe bağlı: index'in etkisini ölçer (geçici tablo kurar ve siler) |
@@ -334,5 +336,6 @@ cagan-music-db/
 
 - `ODEME.Tutar` sipariş oluşturulurken hesaplanır. Sonradan kalem eklenir veya silinirse ödeme tutarı otomatik güncellenmez; raporlar tutarı kalemlerden hesaplar.
 - Örnek veri, gerçek marka ve modellerle hazırlanmıştır; fiyatlar, stoklar, siparişler, müşteriler, personel ve tedarikçiler kurgusaldır.
+- Uygulama 65 procedure'ün 33'ünü kullanır. Kategori, marka, tedarikçi, personel ve adres kayıtlarını ekleme/düzenleme, var olan siparişin kalemlerini ve ödemesini değiştirme ve elle stok girişi için ekran yoktur; bu işlemler ilgili procedure'lerle (örneğin `Adres_Ekle`, `StokHareket_Ekle`) SSMS'ten yapılır.
 - Uygulama tek kullanıcılı bir masaüstü programıdır; oturum açma ve yetkilendirme yoktur.
 - `01_tablolar.sql` yeniden çalıştırılırsa tüm veriler silinir; SSMS'te çizilmiş ilişki diyagramı da bozulacağı için yeniden çizilmesi gerekir.

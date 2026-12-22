@@ -417,7 +417,7 @@
             this.Name = "YeniSiparisForm";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Yeni Sipariş - Cagan Music";
+            this.Text = "Yeni Sipariş - Çağan Music";
             this.Load += new System.EventHandler(this.YeniSiparisForm_Load);
             this.pnlBaslik.ResumeLayout(false);
             this.pnlBaslik.PerformLayout();

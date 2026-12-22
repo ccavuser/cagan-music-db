@@ -191,7 +191,8 @@ END;
 GO
 
 /* Personel, teslim adresi ve durumu günceller. Müşteri değiştirilemez.
-   Durum 'Iptal' yapılırsa trigger stokları iade eder. */
+   Durum 'Iptal' yapılırsa trigger stokları iade eder.
+   Teslim edilmiş siparişin durumu geri alınamaz (yoksa önce geri alınıp sonra iptal edilebilirdi). */
 CREATE OR ALTER PROCEDURE dbo.Siparis_Guncelle
     @SiparisID   INT,
     @PersonelID  INT,
@@ -213,6 +214,8 @@ BEGIN
         THROW 50001, N'Durum Hazirlaniyor, Kargoda, Teslim Edildi veya Iptal olmalıdır.', 1;
     IF @Durum = N'Iptal' AND @MevcutDurum = N'Teslim Edildi'
         THROW 50005, N'Teslim edilmiş sipariş iptal edilemez.', 1;
+    IF @Durum <> N'Teslim Edildi' AND @MevcutDurum = N'Teslim Edildi'
+        THROW 50005, N'Teslim edilmiş siparişin durumu değiştirilemez.', 1;
     IF NOT EXISTS (SELECT 1 FROM dbo.PERSONEL WHERE PersonelID = @PersonelID)
         THROW 50002, N'Personel bulunamadı.', 1;
     IF @AdresID IS NOT NULL

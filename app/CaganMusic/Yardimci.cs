@@ -9,7 +9,7 @@ namespace CaganMusic
     {
         public static void Bilgi(string metin)
         {
-            MessageBox.Show(metin, "Cagan Music", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(metin, "Çağan Music", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         public static bool Onay(string metin)

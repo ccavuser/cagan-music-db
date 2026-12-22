@@ -1,10 +1,12 @@
 ﻿/* =====================================================================
    01_tablolar.sql
-   Proje   : Cagan Music DB (müzik aletleri mağazası)
+   Proje   : Çağan Music DB (müzik aletleri mağazası)
    Amaç    : Veritabanını ve 12 tabloyu oluşturur (PK, FK, UNIQUE, CHECK, DEFAULT).
    UYARI   : Bu script tabloları SİLİP baştan oluşturur. İçlerindeki veri kaybolur.
              Sadece kurulum sırasında (ilk kez ya da sıfırlama için) çalıştır.
-   Sıra    : 01 -> 02 (örnek veri) -> 03 -> 04 -> 05 -> 06 -> 07 -> 08
+   Sıra    : 01 -> 03 -> 04 -> 05 -> 06 -> 07 -> 02 (örnek veri) -> 08
+             Örnek veri procedure'ler üzerinden girildiği için 02, 03-06'dan SONRA çalıştırılır.
+             İsteğe bağlı: 99 (otomatik test) ve 09 (index ölçümü).
    ===================================================================== */
 
 USE master;

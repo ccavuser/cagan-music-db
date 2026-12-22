@@ -80,7 +80,7 @@
             this.lblBaslik.Name = "lblBaslik";
             this.lblBaslik.Size = new System.Drawing.Size(140, 30);
             this.lblBaslik.TabIndex = 0;
-            this.lblBaslik.Text = "Cagan Music";
+            this.lblBaslik.Text = "Çağan Music";
             //
             // tabAna
             //
@@ -199,7 +199,7 @@
             this.MinimumSize = new System.Drawing.Size(960, 620);
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Cagan Music - Mağaza Yönetimi";
+            this.Text = "Çağan Music - Mağaza Yönetimi";
             this.Load += new System.EventHandler(this.MainForm_Load);
             this.pnlBaslik.ResumeLayout(false);
             this.pnlBaslik.PerformLayout();

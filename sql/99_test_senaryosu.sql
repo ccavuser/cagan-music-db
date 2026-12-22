@@ -5,8 +5,8 @@
    Önce : 01, 03, 04, 05, 06 çalıştırılmış olmalı (07 ve 08 gerekmez).
    Nasıl: Dosyanın TAMAMINI seçip (Ctrl+A) çalıştır. En sonda bir sonuç tablosu
           gelir: Sonuc sütununda hepsi OK olmalı.
-          Hata çıkarsa sonuç tablosunun en altındaki satırı ve varsa ayrıca
-          gelen hata bilgisini (HataNo, Procedure_Trigger, Satir, Mesaj) bana gönder.
+          Hata çıkarsa sonuç tablosunun en altındaki satıra ve varsa ayrıca
+          gelen hata bilgisine (HataNo, Procedure_Trigger, Satir, Mesaj) bak.
 
    Test verisi: adı "TEST" ile başlayan kayıtlar. Test başında ve sonunda bu
    kayıtlar silinir, yani tablolarda kalıcı test verisi KALMAZ. Kendi verine
